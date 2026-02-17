@@ -12,7 +12,7 @@ O laboratório consistiu em uma arquitetura de camada única dentro de uma VPC:
 * **Segurança:** Security Group com regras de entrada restritas e posteriormente liberadas para porta 80.
 * **Armazenamento:** EBS Volume (8 GiB -> 10 GiB).
 
-![Inserir Diagrama Aqui](diagrama-arquitetura.png)
+[<img width="3701" height="945" alt="diagramEC2" src="https://github.com/user-attachments/assets/8d308147-7801-47d6-9839-623c7881e1ef" />]
 
 ## 🛠️ Tecnologias e Serviços Utilizados
 * **AWS EC2:** Criação e gestão de servidores virtuais.
