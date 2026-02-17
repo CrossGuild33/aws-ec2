@@ -1,0 +1,33 @@
+# ☁️ Provisionamento, Monitoramento e Redimensionamento de Amazon EC2
+
+Este projeto documenta o laboratório prático de implementação de um servidor web na AWS, cobrindo desde o lançamento da instância até a gestão de segurança, monitoramento e escalabilidade vertical.
+
+## 🎯 Objetivo
+Configurar uma instância EC2 com proteção contra terminação, realizar o deploy automático de um servidor Apache via User Data, ajustar regras de firewall (Security Groups) e realizar o upgrade de recursos (CPU/RAM e Disco).
+
+## 🏗️ Arquitetura do Projeto
+O laboratório consistiu em uma arquitetura de camada única dentro de uma VPC:
+* **Instância:** Amazon EC2 (t3.micro -> t3.small).
+* **Servidor Web:** Apache (httpd).
+* **Segurança:** Security Group com regras de entrada restritas e posteriormente liberadas para porta 80.
+* **Armazenamento:** EBS Volume (8 GiB -> 10 GiB).
+
+![Inserir Diagrama Aqui](diagrama-arquitetura.png)
+
+## 🛠️ Tecnologias e Serviços Utilizados
+* **AWS EC2:** Criação e gestão de servidores virtuais.
+* **Amazon Linux 2023:** Sistema operacional da instância.
+* **User Data (Bash Script):** Automação da instalação do servidor web.
+* **Amazon CloudWatch:** Monitoramento de métricas de performance.
+* **Amazon EBS:** Gerenciamento de volumes de armazenamento.
+
+## 🚀 Etapas do Projeto
+
+### 1. Lançamento com Automação
+A instância foi lançada com um script de **User Data** para automatizar o setup inicial:
+```bash
+#!/bin/bash
+yum -y install httpd
+systemctl enable httpd
+systemctl start httpd
+echo '<html><h1>Hello From Your Web Server!</h1></html>' > /var/www/html/index.html
