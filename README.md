@@ -24,6 +24,9 @@ O laboratório consistiu em uma arquitetura de camada única dentro de uma VPC:
 ## 🚀 Etapas do Projeto
 
 ### 1. Lançamento com Automação
+<img width="1366" height="757" alt="Untitled" src="https://github.com/user-attachments/assets/e3db436e-d0e7-464f-8555-0b0688ea9031" />
+
+
 A instância foi lançada com um script de **User Data** para automatizar o setup inicial:
 ```bash
 #!/bin/bash
@@ -31,3 +34,23 @@ yum -y install httpd
 systemctl enable httpd
 systemctl start httpd
 echo '<html><h1>Hello From Your Web Server!</h1></html>' > /var/www/html/index.html
+```
+
+### 2. Gestão de Segurança (Troubleshooting)
+Inicialmente, o acesso ao servidor foi bloqueado por falta de regras no Security Group.
+
+Problema: Timeout ao tentar acessar o IP público.
+
+Solução: Criação de uma regra de entrada para o protocolo HTTP (Porta 80) vindo de 0.0.0.0/0.
+<img width="1366" height="757" alt="Untitled2" src="https://github.com/user-attachments/assets/0f1347ef-b82d-40fb-9644-4411272c5d26" />
+
+### 3. Monitoramento e Proteção
+Status Checks: Monitoramento de integridade do sistema e da instância.
+
+Termination Protection: Ativação da trava de segurança para impedir a exclusão acidental da instância.
+
+### 4. Escalabilidade Vertical (Resize)
+Foi simulada uma necessidade de maior performance, alterando os recursos da máquina:
+Instance Type: Upgrade de t3.micro para t3.small (dobro de memória RAM).
+
+EBS Volume: Expansão do disco rígido de 8 GiB para 10 GiB de forma dinâmica.
